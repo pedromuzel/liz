@@ -1,0 +1,123 @@
+[
+  {
+    "id": "p-001",
+    "theme": "Pediatria",
+    "question": "A partir de que idade o bebê começa a sorrir socialmente?",
+    "answer": "Por volta de 6 a 8 semanas de vida."
+  },
+  {
+    "id": "p-002",
+    "theme": "Pediatria",
+    "question": "Qual é a idade recomendada para introdução alimentar complementar?",
+    "answer": "6 meses de idade, mantendo o aleitamento materno."
+  },
+  {
+    "id": "d-001",
+    "theme": "Dermatologia",
+    "question": "Qual agente frequentemente coloniza pele na dermatite atópica?",
+    "answer": "Staphylococcus aureus."
+  },
+  {
+    "id": "d-002",
+    "theme": "Dermatologia",
+    "question": "Qual é o tratamento de primeira linha para psoríase leve a moderada?",
+    "answer": "Corticosteroides tópicos e análogos da vitamina D."
+  },
+  {
+    "id": "c-001",
+    "theme": "Cardiologia",
+    "question": "Qual é a tríade clássica da insuficiência cardíaca?",
+    "answer": "Dispneia, edema e intolerância ao esforço."
+  },
+  {
+    "id": "c-002",
+    "theme": "Cardiologia",
+    "question": "Quais são os critérios de Framingham para diagnóstico de ICC?",
+    "answer": "2 critérios maiores OU 1 maior + 2 menores (incluindo dispneia paroxística noturna, edema, hepatomegalia, etc)."
+  },
+  {
+    "id": "n-001",
+    "theme": "Neurologia",
+    "question": "Qual é o sinal clínico clássico da síndrome do neurônio motor superior?",
+    "answer": "Espasticidade, hiperreflexia e Babinski positivo."
+  },
+  {
+    "id": "n-002",
+    "theme": "Neurologia",
+    "question": "Qual é a tríade clássica da doença de Parkinson?",
+    "answer": "Tremor de repouso, rigidez e bradicinesia."
+  },
+  {
+    "id": "o-001",
+    "theme": "Obstetrícia",
+    "question": "Qual é a idade gestacional considerada termo pleno?",
+    "answer": "37 a 41 semanas completas."
+  },
+  {
+    "id": "o-002",
+    "theme": "Obstetrícia",
+    "question": "Quais são os sinais de pré-eclâmpsia grave?",
+    "answer": "PAS ≥160 ou PAD ≥110 mmHg, proteinúria maciça, sintomas cerebrais, dor epigástrica, oligúria, edema pulmonar."
+  },
+  {
+    "id": "a-001",
+    "theme": "Anatomia",
+    "question": "Qual músculo é o principal abdutor do quadril?",
+    "answer": "Glúteo médio."
+  },
+  {
+    "id": "a-002",
+    "theme": "Anatomia",
+    "question": "Qual é o trajeto do nervo radial no braço?",
+    "answer": "Passa pelo sulco do nervo radial (goteira radial) na face posterior do úmero."
+  },
+  {
+    "id": "e-001",
+    "theme": "Emergência",
+    "question": "Qual é a sequência correta do ABCDE no atendimento ao trauma?",
+    "answer": "A-Airway (via aérea), B-Breathing (ventilação), C-Circulation (circulação), D-Disability (avaliação neurológica), E-Exposure (exposição/controle térmico)."
+  },
+  {
+    "id": "e-002",
+    "theme": "Emergência",
+    "question": "Qual é a dose de epinefrina no PCR em adultos?",
+    "answer": "1mg (1:10.000) IV/IO a cada 3-5 minutos."
+  },
+  {
+    "id": "cg-001",
+    "theme": "Clínica Geral",
+    "question": "Quais são os critérios para diagnóstico de Diabetes Mellitus?",
+    "answer": "Glicemia de jejum ≥126 mg/dL OU glicemia casual ≥200 mg/dL com sintomas OU HbA1c ≥6,5% OU TOTG ≥200 mg/dL."
+  },
+  {
+    "id": "cg-002",
+    "theme": "Clínica Geral",
+    "question": "Qual é a classificação da hipertensão arterial segundo as diretrizes brasileiras?",
+    "answer": "Normal <120/80, Pré-hipertensão 120-139/80-89, HAS Estágio 1: 140-159/90-99, Estágio 2: 160-179/100-109, Estágio 3: ≥180/≥110 mmHg."
+  },
+  {
+    "id": "p-003",
+    "theme": "Pediatria",
+    "question": "Quais são as vacinas do calendário básico aos 2 meses?",
+    "answer": "Pentavalente (DTP+Hib+HepB), VIP (poliomielite inativada), Pneumocócica 10-valente e Rotavírus."
+  },
+  {
+    "id": "n-003",
+    "theme": "Neurologia",
+    "question": "Qual é o tratamento agudo do AVC isquêmico na janela terapêutica?",
+    "answer": "Trombólise com rtPA (alteplase) até 4,5h do início dos sintomas, se não houver contraindicações."
+  },
+  {
+    "id": "c-003",
+    "theme": "Cardiologia",
+    "question": "Quais são as derivações que avaliam a parede anterior do coração no ECG?",
+    "answer": "V1, V2, V3 e V4."
+  },
+  {
+    "id": "o-003",
+    "theme": "Obstetrícia",
+    "question": "Qual é a conduta na ruptura prematura de membranas com 34 semanas?",
+    "answer": "Conduta expectante com corticoterapia (se <34sem), antibiótico profilático e vigilância de sinais de infecção/trabalho de parto."
+  }
+]
+

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portal da Doutora Love - Um presente especial para Liz">
+    <title>Portal da Doutora Love 💖</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div class="stars-background"></div>
+    
+    <header class="header">
+        <div class="container">
+            <h1 class="header__title">Portal da Doutora Love</h1>
+            <p class="header__subtitle">Um lugar especial feito com amor para você, Liz 💕</p>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <!-- Mensagem de boas-vindas com efeito typing -->
+            <section class="welcome" id="welcomeSection">
+                <div class="welcome__content">
+                    <p class="welcome__text" id="typingText"></p>
+                </div>
+            </section>
+
+            <!-- Mensagem motivacional -->
+            <section class="motivational">
+                <div class="card motivational__card">
+                    <div class="motivational__icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="32" height="32">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </div>
+                    <p class="motivational__message" id="motivationalMessage"></p>
+                    <button class="btn btn--secondary" id="newMessageBtn">
+                        <span>Nova Mensagem</span>
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                            <path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>
+                        </svg>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Menu principal -->
+            <section class="menu">
+                <div class="menu__grid">
+                    <!-- Card Quiz do Amor -->
+                    <a href="quiz.html" class="menu-card menu-card--quiz">
+                        <div class="menu-card__icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="48" height="48">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                            </svg>
+                        </div>
+                        <h2 class="menu-card__title">Quiz do Amor</h2>
+                        <p class="menu-card__description">Descubra o quanto você me conhece e desbloqueie recompensas especiais! 💘</p>
+                        <span class="menu-card__cta">Começar Quiz</span>
+                    </a>
+
+                    <!-- Card Flashcards Médicos -->
+                    <a href="flashcards.html" class="menu-card menu-card--flashcards">
+                        <div class="menu-card__icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="48" height="48">
+                                <path d="M19 3H5c-1.1 0-1.99.9-1.99 2L3 19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/>
+                            </svg>
+                        </div>
+                        <h2 class="menu-card__title">Flashcards Médicos</h2>
+                        <p class="menu-card__description">Estude e revise conceitos importantes para sua jornada como médica! 🩺</p>
+                        <span class="menu-card__cta">Estudar Agora</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Estatísticas rápidas -->
+            <section class="stats">
+                <h3 class="stats__title">Seu Progresso</h3>
+                <div class="stats__grid">
+                    <div class="stat-card">
+                        <div class="stat-card__value" id="quizProgress">0%</div>
+                        <div class="stat-card__label">Quiz Concluído</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card__value" id="rewardsUnlocked">0</div>
+                        <div class="stat-card__label">Recompensas Desbloqueadas</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card__value" id="cardsStudied">0</div>
+                        <div class="stat-card__label">Cards Estudados</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p class="footer__text">Feito com 💖 para a Doutora mais incrível do mundo</p>
+            <p class="footer__subtitle">Continue brilhando, Liz! ✨</p>
+        </div>
+    </footer>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
+

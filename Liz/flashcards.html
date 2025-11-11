@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Flashcards Médicos - Estude e revise conceitos importantes">
+    <title>Flashcards Médicos 🩺 | Portal da Doutora Love</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body class="flashcards-page">
+    <div class="stars-background"></div>
+    
+    <header class="header header--small">
+        <div class="container">
+            <a href="index.html" class="back-link">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                    <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                </svg>
+                <span>Voltar</span>
+            </a>
+            <h1 class="header__title">Flashcards Médicos</h1>
+            <p class="header__subtitle">Continue estudando, Dra. Liz! 🩺</p>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <!-- Seleção de tema -->
+            <section class="theme-selector">
+                <div class="card">
+                    <h2 class="theme-selector__title">Escolha um tema:</h2>
+                    <div class="theme-selector__grid" id="themeSelector"></div>
+                    <button class="btn btn--secondary btn--small" id="allThemesBtn">
+                        Estudar Todos os Temas
+                    </button>
+                </div>
+            </section>
+
+            <!-- Container de Flashcard -->
+            <section class="flashcard-container hidden" id="flashcardContainer">
+                <div class="flashcard-header">
+                    <div class="flashcard-header__info">
+                        <span class="flashcard-header__theme" id="currentTheme"></span>
+                        <span class="flashcard-header__count" id="cardCount"></span>
+                    </div>
+                    <button class="btn btn--secondary btn--small" id="backToThemesBtn">
+                        Trocar Tema
+                    </button>
+                </div>
+
+                <!-- Flashcard -->
+                <div class="flashcard" id="flashcard">
+                    <div class="flashcard__inner">
+                        <div class="flashcard__face flashcard__face--front">
+                            <div class="flashcard__content">
+                                <div class="flashcard__label">Pergunta</div>
+                                <p class="flashcard__text" id="cardQuestion"></p>
+                                <div class="flashcard__hint">
+                                    <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                                    </svg>
+                                    <span>Clique para ver a resposta</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flashcard__face flashcard__face--back">
+                            <div class="flashcard__content">
+                                <div class="flashcard__label">Resposta</div>
+                                <p class="flashcard__text" id="cardAnswer"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ações do flashcard -->
+                <div class="flashcard-actions">
+                    <button class="btn btn--error" id="wrongBtn" disabled>
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                        </svg>
+                        Errei
+                    </button>
+                    <button class="btn btn--success" id="correctBtn" disabled>
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                        </svg>
+                        Acertei
+                    </button>
+                </div>
+
+                <!-- Progresso da sessão -->
+                <div class="session-progress">
+                    <div class="session-progress__bar">
+                        <div class="session-progress__fill" id="sessionProgress"></div>
+                    </div>
+                    <p class="session-progress__text" id="sessionText"></p>
+                </div>
+            </section>
+
+            <!-- Estatísticas -->
+            <section class="statistics">
+                <h3 class="statistics__title">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                        <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/>
+                    </svg>
+                    Estatísticas
+                </h3>
+                
+                <div class="stats-tabs">
+                    <button class="stats-tab active" data-tab="global" id="globalTab">Global</button>
+                    <button class="stats-tab" data-tab="themes" id="themesTab">Por Tema</button>
+                </div>
+
+                <div class="stats-content">
+                    <!-- Estatísticas globais -->
+                    <div class="stats-panel active" id="globalStats">
+                        <div class="stats-grid">
+                            <div class="stat-card stat-card--highlight">
+                                <div class="stat-card__value" id="totalStudied">0</div>
+                                <div class="stat-card__label">Cards Estudados</div>
+                            </div>
+                            <div class="stat-card stat-card--success">
+                                <div class="stat-card__value" id="totalCorrect">0</div>
+                                <div class="stat-card__label">Acertos</div>
+                            </div>
+                            <div class="stat-card stat-card--error">
+                                <div class="stat-card__value" id="totalWrong">0</div>
+                                <div class="stat-card__label">Erros</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-card__value" id="accuracy">0%</div>
+                                <div class="stat-card__label">Precisão</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Estatísticas por tema -->
+                    <div class="stats-panel" id="themeStats">
+                        <div class="theme-stats" id="themeStatsContent"></div>
+                    </div>
+                </div>
+
+                <button class="btn btn--secondary" id="resetStatsBtn">
+                    Resetar Estatísticas
+                </button>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modal de mensagem -->
+    <div class="modal hidden" id="messageModal">
+        <div class="modal__overlay"></div>
+        <div class="modal__content">
+            <div class="message-box">
+                <div class="message-box__icon" id="messageIcon"></div>
+                <h3 class="message-box__title" id="messageTitle"></h3>
+                <p class="message-box__text" id="messageText"></p>
+                <button class="btn btn--primary" id="closeMessageBtn">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p class="footer__text">Continue estudando, você vai longe! 💪✨</p>
+        </div>
+    </footer>
+
+    <script type="module" src="js/flashcards.js"></script>
+</body>
+</html>
+

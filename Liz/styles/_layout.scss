@@ -1,0 +1,349 @@
+// ============================================
+// LAYOUT - Estrutura das Páginas
+// ============================================
+
+// Header
+.header {
+  padding: $spacing-2xl 0 $spacing-xl;
+  text-align: center;
+  position: relative;
+  
+  &--small {
+    padding: $spacing-xl 0 $spacing-lg;
+  }
+  
+  &__title {
+    @include gradient-text($gradient-primary);
+    margin-bottom: $spacing-sm;
+    animation: fadeInDown 0.8s ease-out;
+  }
+  
+  &__subtitle {
+    font-size: $font-size-lg;
+    color: $color-gray-600;
+    font-weight: $font-weight-normal;
+    animation: fadeInDown 0.8s ease-out 0.2s both;
+  }
+}
+
+// Main
+.main {
+  padding: $spacing-xl 0 $spacing-3xl;
+  min-height: 60vh;
+}
+
+// Footer
+.footer {
+  padding: $spacing-2xl 0;
+  text-align: center;
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.8), transparent);
+  
+  &__text {
+    font-size: $font-size-lg;
+    color: $color-gray-700;
+    margin-bottom: $spacing-sm;
+  }
+  
+  &__subtitle {
+    font-size: $font-size-sm;
+    color: $color-gray-500;
+  }
+}
+
+// Back Link
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-sm;
+  font-size: $font-size-base;
+  color: $color-gray-600;
+  margin-bottom: $spacing-lg;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $radius-md;
+  transition: all $transition-fast;
+  
+  svg {
+    transition: transform $transition-fast;
+  }
+  
+  &:hover {
+    color: $color-primary;
+    background: rgba(255, 107, 157, 0.1);
+    
+    svg {
+      transform: translateX(-3px);
+    }
+  }
+}
+
+// Welcome Section
+.welcome {
+  margin-bottom: $spacing-2xl;
+  
+  &__content {
+    @include card;
+    text-align: center;
+    min-height: 100px;
+    @include flex-center;
+  }
+  
+  &__text {
+    font-size: $font-size-xl;
+    color: $color-gray-700;
+    line-height: $line-height-relaxed;
+    
+    @include responsive(md) {
+      font-size: $font-size-2xl;
+    }
+    
+    &::after {
+      content: '|';
+      margin-left: 4px;
+      animation: blink 1s infinite;
+      color: $color-primary;
+    }
+    
+    &.typing-complete::after {
+      display: none;
+    }
+  }
+}
+
+// Motivational Section
+.motivational {
+  margin-bottom: $spacing-2xl;
+  
+  &__card {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $spacing-lg;
+  }
+  
+  &__icon {
+    color: $color-primary;
+    animation: heartBeat 1.5s ease-in-out infinite;
+  }
+  
+  &__message {
+    font-size: $font-size-lg;
+    color: $color-gray-700;
+    line-height: $line-height-relaxed;
+    font-weight: $font-weight-medium;
+    min-height: 60px;
+    @include flex-center;
+    
+    @include responsive(md) {
+      font-size: $font-size-xl;
+    }
+  }
+}
+
+// Menu Principal
+.menu {
+  margin-bottom: $spacing-3xl;
+  
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $spacing-xl;
+    
+    @include responsive(md) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+}
+
+// Menu Cards
+.menu-card {
+  @include card;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: $spacing-lg;
+  position: relative;
+  overflow: hidden;
+  transition: all $transition-base;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity $transition-base;
+    pointer-events: none;
+  }
+  
+  &--quiz {
+    &::before {
+      background: $gradient-soft;
+    }
+    
+    .menu-card__icon {
+      color: $color-primary;
+    }
+  }
+  
+  &--flashcards {
+    &::before {
+      background: linear-gradient(135deg, $color-secondary-light 0%, $color-info 20%);
+    }
+    
+    .menu-card__icon {
+      color: $color-secondary;
+    }
+  }
+  
+  &:hover {
+    transform: translateY(-8px);
+    
+    &::before {
+      opacity: 0.1;
+    }
+    
+    .menu-card__icon {
+      transform: scale(1.1);
+    }
+  }
+  
+  &__icon {
+    transition: transform $transition-base;
+  }
+  
+  &__title {
+    font-size: $font-size-2xl;
+    color: $color-gray-900;
+    margin-bottom: 0;
+  }
+  
+  &__description {
+    color: $color-gray-600;
+    line-height: $line-height-relaxed;
+  }
+  
+  &__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-sm;
+    padding: $spacing-md $spacing-xl;
+    background: $gradient-primary;
+    color: $color-white;
+    border-radius: $radius-full;
+    font-weight: $font-weight-semibold;
+    transition: all $transition-base;
+    
+    &:hover {
+      box-shadow: $shadow-lg;
+    }
+  }
+}
+
+// Stats Section
+.stats {
+  margin-bottom: $spacing-2xl;
+  
+  &__title {
+    text-align: center;
+    font-size: $font-size-2xl;
+    margin-bottom: $spacing-xl;
+    color: $color-gray-800;
+  }
+  
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $spacing-lg;
+    
+    @include responsive(sm) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+}
+
+// Stat Card
+.stat-card {
+  @include card;
+  text-align: center;
+  padding: $spacing-lg;
+  
+  &--highlight {
+    background: $gradient-soft;
+    color: $color-white;
+    
+    .stat-card__value,
+    .stat-card__label {
+      color: $color-white;
+    }
+  }
+  
+  &--success {
+    border-left: 4px solid $color-success;
+  }
+  
+  &--error {
+    border-left: 4px solid $color-error;
+  }
+  
+  &__value {
+    font-size: $font-size-4xl;
+    font-weight: $font-weight-bold;
+    color: $color-primary;
+    margin-bottom: $spacing-sm;
+    
+    @include responsive(md) {
+      font-size: $font-size-5xl;
+    }
+  }
+  
+  &__label {
+    font-size: $font-size-sm;
+    color: $color-gray-600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: $font-weight-medium;
+  }
+}
+
+// Progress Bar
+.progress-bar {
+  position: relative;
+  height: 40px;
+  background: $color-gray-100;
+  border-radius: $radius-full;
+  overflow: hidden;
+  margin-bottom: $spacing-2xl;
+  box-shadow: $shadow-inner;
+  
+  &__fill {
+    height: 100%;
+    background: $gradient-primary;
+    transition: width $transition-slow;
+    border-radius: $radius-full;
+    position: relative;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      animation: shimmer 2s infinite;
+    }
+  }
+  
+  &__text {
+    @include absolute-center;
+    font-weight: $font-weight-semibold;
+    color: $color-gray-700;
+    font-size: $font-size-sm;
+    z-index: 1;
+  }
+}
+

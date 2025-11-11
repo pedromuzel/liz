@@ -1,0 +1,73 @@
+[
+  {
+    "id": 1,
+    "question": "Onde foi nosso primeiro encontro?",
+    "options": ["Café A", "Parque B", "Cinema C", "Restaurante D"],
+    "answerIndex": 2,
+    "explanation": "Nosso primeiro encontro foi no Cinema C, lembra?"
+  },
+  {
+    "id": 2,
+    "question": "Qual o apelido carinhoso que eu te chamo?",
+    "options": ["Love", "Bebê", "Doc", "Liz"],
+    "answerIndex": 0,
+    "explanation": "Porque você é o amor da minha vida! 💖"
+  },
+  {
+    "id": 3,
+    "question": "Qual é a sua especialidade médica favorita?",
+    "options": ["Cardiologia", "Pediatria", "Dermatologia", "Neurologia"],
+    "answerIndex": 1,
+    "explanation": "Você sempre disse que adora cuidar de crianças!"
+  },
+  {
+    "id": 4,
+    "question": "Qual foi a primeira música que dançamos juntos?",
+    "options": ["Cant Help Falling in Love", "Perfect", "All of Me", "Thinking Out Loud"],
+    "answerIndex": 0,
+    "explanation": "Elvis Presley nunca sai de moda quando se trata de amor verdadeiro."
+  },
+  {
+    "id": 5,
+    "question": "O que eu mais admiro em você?",
+    "options": ["Sua inteligência", "Sua dedicação", "Seu sorriso", "Tudo isso e mais"],
+    "answerIndex": 3,
+    "explanation": "Porque você é incrível em todos os sentidos! ✨"
+  },
+  {
+    "id": 6,
+    "question": "Qual é o nosso lugar especial?",
+    "options": ["A biblioteca", "O café da esquina", "O parque ao pôr do sol", "Nosso sofá"],
+    "answerIndex": 2,
+    "explanation": "Aquele lugar mágico onde o tempo para quando estamos juntos."
+  },
+  {
+    "id": 7,
+    "question": "O que eu prometi fazer por você depois do plantão?",
+    "options": ["Cozinhar sua comida favorita", "Massagem relaxante", "Maratona de séries", "Todas as anteriores"],
+    "answerIndex": 3,
+    "explanation": "Porque você merece todo o cuidado do mundo após cuidar de tantos! 💕"
+  },
+  {
+    "id": 8,
+    "question": "Qual é a palavra que define nosso relacionamento?",
+    "options": ["Companheirismo", "Paixão", "Cumplicidade", "Amor verdadeiro"],
+    "answerIndex": 2,
+    "explanation": "Cumplicidade em cada risada, em cada desafio, em cada conquista juntos."
+  },
+  {
+    "id": 9,
+    "question": "O que mais te deixa feliz no final do dia?",
+    "options": ["Assistir Grey's Anatomy", "Conversar comigo", "Estudar anatomia", "Dormir 8 horas"],
+    "answerIndex": 1,
+    "explanation": "E conversando comigo você nunca vai dormir 8 horas! 😄"
+  },
+  {
+    "id": 10,
+    "question": "Qual é o meu maior sonho com você?",
+    "options": ["Viajar o mundo", "Construir uma família", "Envelhecer ao seu lado", "Todos esses sonhos juntos"],
+    "answerIndex": 3,
+    "explanation": "Porque cada sonho se torna mais bonito quando você está nele! 💫"
+  }
+]
+

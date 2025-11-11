@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Quiz do Amor - Teste seu conhecimento e ganhe recompensas!">
+    <title>Quiz do Amor 💘 | Portal da Doutora Love</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body class="quiz-page">
+    <div class="stars-background"></div>
+    
+    <header class="header header--small">
+        <div class="container">
+            <a href="index.html" class="back-link">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                    <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                </svg>
+                <span>Voltar</span>
+            </a>
+            <h1 class="header__title">Quiz do Amor</h1>
+            <p class="header__subtitle">O quanto você me conhece? 💕</p>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <!-- Barra de progresso -->
+            <div class="progress-bar">
+                <div class="progress-bar__fill" id="progressBar"></div>
+                <span class="progress-bar__text" id="progressText">0 de 10</span>
+            </div>
+
+            <!-- Container do Quiz -->
+            <section class="quiz" id="quizContainer">
+                <!-- Tela inicial -->
+                <div class="quiz__start" id="quizStart">
+                    <div class="card">
+                        <h2 class="quiz__start-title">Pronta para o desafio?</h2>
+                        <p class="quiz__start-text">
+                            Responda às perguntas sobre nós e desbloqueie recompensas especiais! 
+                            Cada acerto te aproxima de prêmios incríveis. 💖
+                        </p>
+                        <div class="quiz__rewards-preview">
+                            <h3>Recompensas disponíveis:</h3>
+                            <ul class="rewards-list">
+                                <li>🍕 Vale uma pizza especial</li>
+                                <li>💆 Vale uma massagem relaxante</li>
+                                <li>🎬 Vale uma noite de cinema em casa</li>
+                                <li>🌹 Vale um jantar romântico</li>
+                                <li>🎁 Vale uma surpresa especial</li>
+                            </ul>
+                        </div>
+                        <button class="btn btn--primary btn--large" id="startQuizBtn">
+                            Começar Quiz
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                                <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+                            </svg>
+                        </button>
+                        <button class="btn btn--secondary" id="resetQuizBtn">
+                            Resetar Progresso
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tela de pergunta -->
+                <div class="quiz__question hidden" id="quizQuestion">
+                    <div class="card">
+                        <div class="question">
+                            <h2 class="question__title" id="questionTitle"></h2>
+                            <div class="question__options" id="questionOptions"></div>
+                        </div>
+                        <div class="question__feedback hidden" id="questionFeedback">
+                            <p class="feedback__text" id="feedbackText"></p>
+                            <button class="btn btn--primary" id="nextQuestionBtn">
+                                Próxima Pergunta
+                                <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                                    <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tela de resultados -->
+                <div class="quiz__results hidden" id="quizResults">
+                    <div class="card">
+                        <div class="results">
+                            <div class="results__icon">
+                                <svg viewBox="0 0 24 24" fill="currentColor" width="64" height="64">
+                                    <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                                </svg>
+                            </div>
+                            <h2 class="results__title">Quiz Concluído!</h2>
+                            <p class="results__score" id="resultsScore"></p>
+                            <p class="results__message" id="resultsMessage"></p>
+                            
+                            <div class="results__rewards" id="resultsRewards"></div>
+
+                            <div class="results__actions">
+                                <a href="index.html" class="btn btn--primary">
+                                    Voltar ao Início
+                                </a>
+                                <button class="btn btn--secondary" id="restartQuizBtn">
+                                    Refazer Quiz
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Painel de Recompensas -->
+            <section class="rewards-panel" id="rewardsPanel">
+                <h3 class="rewards-panel__title">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                        <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                    </svg>
+                    Suas Recompensas
+                </h3>
+                <div class="rewards-grid" id="rewardsGrid"></div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modal de recompensa desbloqueada -->
+    <div class="modal hidden" id="rewardModal">
+        <div class="modal__overlay"></div>
+        <div class="modal__content">
+            <div class="reward-unlock">
+                <div class="reward-unlock__icon">🎉</div>
+                <h3 class="reward-unlock__title">Recompensa Desbloqueada!</h3>
+                <p class="reward-unlock__description" id="rewardDescription"></p>
+                <button class="btn btn--primary" id="closeModalBtn">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p class="footer__text">Feito com 💖 para você, Liz</p>
+        </div>
+    </footer>
+
+    <script type="module" src="js/quiz.js"></script>
+</body>
+</html>
+

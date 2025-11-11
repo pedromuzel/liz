@@ -1,0 +1,130 @@
+// ============================================
+// PORTAL DA DOUTORA LOVE
+// Main SCSS File
+// ============================================
+
+// Importar Google Fonts
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+// Importar partials na ordem correta
+@import 'variables';
+@import 'animations';
+@import 'base';
+@import 'layout';
+@import 'components';
+
+// ============================================
+// Estilos Específicos de Páginas
+// ============================================
+
+// Quiz Page
+.quiz-page {
+  background: linear-gradient(to bottom, $bg-primary 0%, $bg-secondary 100%);
+}
+
+// Flashcards Page
+.flashcards-page {
+  background: linear-gradient(to bottom, $bg-secondary 0%, $bg-primary 100%);
+}
+
+// ============================================
+// Utilitários Adicionais
+// ============================================
+
+// Text Utilities
+.text-center {
+  text-align: center;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-right {
+  text-align: right;
+}
+
+// Margin Utilities
+.mt-sm { margin-top: $spacing-sm; }
+.mt-md { margin-top: $spacing-md; }
+.mt-lg { margin-top: $spacing-lg; }
+.mt-xl { margin-top: $spacing-xl; }
+
+.mb-sm { margin-bottom: $spacing-sm; }
+.mb-md { margin-bottom: $spacing-md; }
+.mb-lg { margin-bottom: $spacing-lg; }
+.mb-xl { margin-bottom: $spacing-xl; }
+
+// Padding Utilities
+.p-sm { padding: $spacing-sm; }
+.p-md { padding: $spacing-md; }
+.p-lg { padding: $spacing-lg; }
+.p-xl { padding: $spacing-xl; }
+
+// Display Utilities
+.d-none { display: none; }
+.d-block { display: block; }
+.d-flex { display: flex; }
+.d-inline-flex { display: inline-flex; }
+
+// Gap Utilities
+.gap-sm { gap: $spacing-sm; }
+.gap-md { gap: $spacing-md; }
+.gap-lg { gap: $spacing-lg; }
+
+// ============================================
+// Print Styles
+// ============================================
+
+@media print {
+  .stars-background,
+  .header,
+  .footer,
+  .btn,
+  .back-link {
+    display: none;
+  }
+  
+  body {
+    background: white;
+  }
+  
+  .card {
+    box-shadow: none;
+    border: 1px solid $color-gray-300;
+  }
+}
+
+// ============================================
+// Acessibilidade - Modo de Alto Contraste
+// ============================================
+
+@media (prefers-contrast: high) {
+  body {
+    background: white;
+  }
+  
+  .card {
+    border: 2px solid black;
+  }
+  
+  .btn--primary {
+    background: black;
+    color: white;
+  }
+}
+
+// ============================================
+// Prefers Reduced Motion
+// ============================================
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+

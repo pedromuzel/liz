@@ -1,0 +1,823 @@
+// ============================================
+// COMPONENTES
+// ============================================
+
+// Card Base
+.card {
+  @include card;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+// Buttons
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-sm;
+  padding: $spacing-md $spacing-xl;
+  font-size: $font-size-base;
+  font-weight: $font-weight-semibold;
+  border-radius: $radius-lg;
+  cursor: pointer;
+  transition: all $transition-base;
+  border: none;
+  text-decoration: none;
+  
+  @include focus-visible;
+  
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  
+  svg {
+    transition: transform $transition-fast;
+  }
+  
+  &--primary {
+    background: $gradient-primary;
+    color: $color-white;
+    box-shadow: $shadow-md;
+    
+    &:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: $shadow-lg;
+    }
+    
+    &:active:not(:disabled) {
+      transform: translateY(0);
+    }
+  }
+  
+  &--secondary {
+    background: $color-white;
+    color: $color-primary;
+    border: 2px solid $color-primary;
+    
+    &:hover:not(:disabled) {
+      background: $color-primary;
+      color: $color-white;
+    }
+  }
+  
+  &--success {
+    background: $color-success;
+    color: $color-white;
+    
+    &:hover:not(:disabled) {
+      background: darken($color-success, 10%);
+      transform: translateY(-2px);
+      box-shadow: $shadow-lg;
+    }
+  }
+  
+  &--error {
+    background: $color-error;
+    color: $color-white;
+    
+    &:hover:not(:disabled) {
+      background: darken($color-error, 10%);
+      transform: translateY(-2px);
+      box-shadow: $shadow-lg;
+    }
+  }
+  
+  &--large {
+    padding: $spacing-lg $spacing-2xl;
+    font-size: $font-size-lg;
+  }
+  
+  &--small {
+    padding: $spacing-sm $spacing-md;
+    font-size: $font-size-sm;
+  }
+}
+
+// Quiz Styles
+.quiz {
+  &__start,
+  &__question,
+  &__results {
+    animation: fadeIn 0.5s ease-out;
+  }
+  
+  &__start-title {
+    color: $color-primary;
+    margin-bottom: $spacing-lg;
+  }
+  
+  &__start-text {
+    color: $color-gray-600;
+    line-height: $line-height-relaxed;
+    margin-bottom: $spacing-xl;
+  }
+  
+  &__rewards-preview {
+    background: $bg-secondary;
+    padding: $spacing-xl;
+    border-radius: $radius-lg;
+    margin-bottom: $spacing-xl;
+    
+    h3 {
+      font-size: $font-size-lg;
+      color: $color-secondary-dark;
+      margin-bottom: $spacing-md;
+    }
+    
+    ul {
+      list-style: none;
+      padding: 0;
+      
+      li {
+        padding: $spacing-sm 0;
+        color: $color-gray-700;
+        font-size: $font-size-base;
+      }
+    }
+  }
+}
+
+// Question
+.question {
+  &__title {
+    font-size: $font-size-xl;
+    color: $color-gray-800;
+    margin-bottom: $spacing-xl;
+    line-height: $line-height-relaxed;
+    
+    @include responsive(md) {
+      font-size: $font-size-2xl;
+    }
+  }
+  
+  &__options {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-md;
+    margin-bottom: $spacing-xl;
+  }
+  
+  &__feedback {
+    margin-top: $spacing-xl;
+    padding-top: $spacing-xl;
+    border-top: 2px solid $color-gray-100;
+    animation: fadeInUp 0.4s ease-out;
+  }
+}
+
+// Option Button
+.option-btn {
+  display: block;
+  width: 100%;
+  padding: $spacing-lg;
+  text-align: left;
+  background: $color-white;
+  border: 2px solid $color-gray-200;
+  border-radius: $radius-lg;
+  color: $color-gray-800;
+  font-size: $font-size-base;
+  font-weight: $font-weight-medium;
+  cursor: pointer;
+  transition: all $transition-base;
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    left: $spacing-lg;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    border: 2px solid $color-gray-300;
+    border-radius: 50%;
+    transition: all $transition-base;
+  }
+  
+  span {
+    display: block;
+    padding-left: $spacing-2xl;
+  }
+  
+  &:hover:not(:disabled) {
+    border-color: $color-primary;
+    background: rgba(255, 107, 157, 0.05);
+    transform: translateX(4px);
+  }
+  
+  &.correct {
+    border-color: $color-success;
+    background: $color-success-light;
+    
+    &::before {
+      border-color: $color-success;
+      background: $color-success;
+    }
+  }
+  
+  &.incorrect {
+    border-color: $color-error;
+    background: $color-error-light;
+    animation: shake 0.5s;
+    
+    &::before {
+      border-color: $color-error;
+      background: $color-error;
+    }
+  }
+  
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+// Feedback
+.feedback {
+  &__text {
+    padding: $spacing-lg;
+    background: $bg-secondary;
+    border-left: 4px solid $color-primary;
+    border-radius: $radius-md;
+    color: $color-gray-700;
+    line-height: $line-height-relaxed;
+    margin-bottom: $spacing-lg;
+  }
+}
+
+// Results
+.results {
+  text-align: center;
+  
+  &__icon {
+    color: $color-accent;
+    margin-bottom: $spacing-lg;
+    animation: bounce 2s ease-in-out infinite;
+  }
+  
+  &__title {
+    color: $color-primary;
+    margin-bottom: $spacing-md;
+  }
+  
+  &__score {
+    font-size: $font-size-3xl;
+    font-weight: $font-weight-bold;
+    color: $color-gray-800;
+    margin-bottom: $spacing-md;
+  }
+  
+  &__message {
+    font-size: $font-size-lg;
+    color: $color-gray-600;
+    line-height: $line-height-relaxed;
+    margin-bottom: $spacing-2xl;
+    font-style: italic;
+  }
+  
+  &__rewards {
+    margin-bottom: $spacing-2xl;
+  }
+  
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-md;
+    
+    @include responsive(sm) {
+      flex-direction: row;
+      justify-content: center;
+    }
+  }
+}
+
+// Rewards Panel
+.rewards-panel {
+  margin-top: $spacing-3xl;
+  
+  &__title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-sm;
+    font-size: $font-size-xl;
+    color: $color-gray-800;
+    margin-bottom: $spacing-xl;
+    
+    svg {
+      color: $color-accent;
+    }
+  }
+}
+
+// Rewards Grid
+.rewards-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $spacing-lg;
+  
+  @include responsive(sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  @include responsive(lg) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+// Reward Card
+.reward-card {
+  @include card;
+  padding: $spacing-lg;
+  text-align: center;
+  position: relative;
+  transition: all $transition-base;
+  
+  &--locked {
+    opacity: 0.6;
+    filter: grayscale(1);
+  }
+  
+  &--available {
+    border: 2px solid $color-success;
+    animation: glow 2s ease-in-out infinite;
+    
+    &:hover {
+      transform: translateY(-4px) scale(1.02);
+    }
+  }
+  
+  &--redeemed {
+    background: $color-success-light;
+    border: 2px solid $color-success;
+  }
+  
+  &--completed {
+    background: $color-gray-100;
+    opacity: 0.8;
+  }
+  
+  &__icon {
+    font-size: $font-size-4xl;
+    margin-bottom: $spacing-md;
+  }
+  
+  &__title {
+    font-size: $font-size-lg;
+    color: $color-gray-800;
+    margin-bottom: $spacing-sm;
+  }
+  
+  &__status {
+    display: inline-block;
+    padding: $spacing-xs $spacing-md;
+    border-radius: $radius-full;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    text-transform: uppercase;
+    margin-top: $spacing-sm;
+    
+    &--locked {
+      background: $color-gray-200;
+      color: $color-gray-600;
+    }
+    
+    &--available {
+      background: $color-success;
+      color: $color-white;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+    
+    &--redeemed {
+      background: $color-info;
+      color: $color-white;
+    }
+    
+    &--completed {
+      background: $color-gray-400;
+      color: $color-white;
+    }
+  }
+  
+  &__button {
+    margin-top: $spacing-md;
+  }
+}
+
+// Rewards List (na tela de resultados)
+.rewards-list {
+  list-style: none;
+  padding: 0;
+  margin: $spacing-xl 0;
+  
+  li {
+    padding: $spacing-md;
+    margin-bottom: $spacing-sm;
+    background: $color-success-light;
+    border-radius: $radius-md;
+    color: $color-gray-800;
+    font-weight: $font-weight-medium;
+    animation: fadeInUp 0.5s ease-out;
+    
+    @for $i from 1 through 5 {
+      &:nth-child(#{$i}) {
+        animation-delay: #{$i * 0.1}s;
+      }
+    }
+  }
+}
+
+// Modal
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: $z-index-modal;
+  @include flex-center;
+  animation: fadeIn 0.3s ease-out;
+  
+  &__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: $bg-overlay;
+  }
+  
+  &__content {
+    position: relative;
+    z-index: 1;
+    max-width: 500px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: scaleIn 0.3s ease-out;
+  }
+}
+
+// Reward Unlock (modal content)
+.reward-unlock {
+  @include card;
+  text-align: center;
+  
+  &__icon {
+    font-size: 80px;
+    margin-bottom: $spacing-lg;
+    animation: bounce 1s ease-in-out infinite;
+  }
+  
+  &__title {
+    color: $color-success;
+    margin-bottom: $spacing-lg;
+  }
+  
+  &__description {
+    font-size: $font-size-lg;
+    color: $color-gray-700;
+    margin-bottom: $spacing-xl;
+    line-height: $line-height-relaxed;
+  }
+}
+
+// Message Box (modal genérico)
+.message-box {
+  @include card;
+  text-align: center;
+  
+  &__icon {
+    font-size: 60px;
+    margin-bottom: $spacing-lg;
+  }
+  
+  &__title {
+    color: $color-primary;
+    margin-bottom: $spacing-md;
+  }
+  
+  &__text {
+    color: $color-gray-700;
+    line-height: $line-height-relaxed;
+    margin-bottom: $spacing-xl;
+  }
+}
+
+// Flashcard Components
+.theme-selector {
+  margin-bottom: $spacing-2xl;
+  
+  &__title {
+    text-align: center;
+    color: $color-gray-800;
+    margin-bottom: $spacing-xl;
+  }
+  
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: $spacing-md;
+    margin-bottom: $spacing-lg;
+  }
+}
+
+// Theme Button
+.theme-btn {
+  @include card;
+  padding: $spacing-lg;
+  text-align: center;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all $transition-base;
+  
+  &:hover {
+    transform: translateY(-4px);
+    border-color: $color-primary;
+  }
+  
+  &__icon {
+    font-size: $font-size-3xl;
+    margin-bottom: $spacing-sm;
+  }
+  
+  &__name {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $color-gray-800;
+    margin-bottom: $spacing-xs;
+  }
+  
+  &__count {
+    font-size: $font-size-xs;
+    color: $color-gray-500;
+  }
+}
+
+// Flashcard Container
+.flashcard-container {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.flashcard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-xl;
+  flex-wrap: wrap;
+  gap: $spacing-md;
+  
+  &__info {
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+    flex-wrap: wrap;
+  }
+  
+  &__theme {
+    display: inline-block;
+    padding: $spacing-sm $spacing-lg;
+    background: $gradient-primary;
+    color: $color-white;
+    border-radius: $radius-full;
+    font-weight: $font-weight-semibold;
+    font-size: $font-size-sm;
+  }
+  
+  &__count {
+    color: $color-gray-600;
+    font-size: $font-size-sm;
+  }
+}
+
+// Flashcard
+.flashcard {
+  perspective: 1000px;
+  margin-bottom: $spacing-xl;
+  cursor: pointer;
+  
+  &__inner {
+    position: relative;
+    width: 100%;
+    min-height: 300px;
+    transition: transform $transition-slow;
+    transform-style: preserve-3d;
+    
+    @include responsive(md) {
+      min-height: 350px;
+    }
+  }
+  
+  &.flipped &__inner {
+    transform: rotateY(180deg);
+  }
+  
+  &__face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    @include card;
+    @include flex-center;
+    min-height: 300px;
+    
+    @include responsive(md) {
+      min-height: 350px;
+    }
+    
+    &--front {
+      background: linear-gradient(135deg, $color-white 0%, $bg-secondary 100%);
+    }
+    
+    &--back {
+      background: linear-gradient(135deg, $bg-primary 0%, $color-white 100%);
+      transform: rotateY(180deg);
+    }
+  }
+  
+  &__content {
+    width: 100%;
+    padding: $spacing-xl;
+  }
+  
+  &__label {
+    text-align: center;
+    font-size: $font-size-xs;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: $color-gray-500;
+    margin-bottom: $spacing-lg;
+    font-weight: $font-weight-semibold;
+  }
+  
+  &__text {
+    font-size: $font-size-lg;
+    line-height: $line-height-relaxed;
+    color: $color-gray-800;
+    text-align: center;
+    
+    @include responsive(md) {
+      font-size: $font-size-xl;
+    }
+  }
+  
+  &__hint {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-sm;
+    margin-top: $spacing-xl;
+    color: $color-gray-500;
+    font-size: $font-size-sm;
+    
+    svg {
+      color: $color-primary;
+    }
+  }
+}
+
+// Flashcard Actions
+.flashcard-actions {
+  display: flex;
+  justify-content: center;
+  gap: $spacing-lg;
+  margin-bottom: $spacing-xl;
+}
+
+// Session Progress
+.session-progress {
+  @include card;
+  padding: $spacing-lg;
+  
+  &__bar {
+    height: 8px;
+    background: $color-gray-200;
+    border-radius: $radius-full;
+    overflow: hidden;
+    margin-bottom: $spacing-md;
+  }
+  
+  &__fill {
+    height: 100%;
+    background: $gradient-primary;
+    transition: width $transition-base;
+    border-radius: $radius-full;
+  }
+  
+  &__text {
+    text-align: center;
+    font-size: $font-size-sm;
+    color: $color-gray-600;
+    margin: 0;
+  }
+}
+
+// Statistics
+.statistics {
+  margin-top: $spacing-3xl;
+  
+  &__title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-sm;
+    font-size: $font-size-xl;
+    color: $color-gray-800;
+    margin-bottom: $spacing-xl;
+    
+    svg {
+      color: $color-info;
+    }
+  }
+}
+
+// Stats Tabs
+.stats-tabs {
+  display: flex;
+  justify-content: center;
+  gap: $spacing-md;
+  margin-bottom: $spacing-xl;
+  flex-wrap: wrap;
+}
+
+.stats-tab {
+  padding: $spacing-sm $spacing-xl;
+  background: $color-white;
+  border: 2px solid $color-gray-200;
+  border-radius: $radius-full;
+  color: $color-gray-600;
+  font-weight: $font-weight-medium;
+  cursor: pointer;
+  transition: all $transition-base;
+  
+  &:hover {
+    border-color: $color-primary;
+    color: $color-primary;
+  }
+  
+  &.active {
+    background: $gradient-primary;
+    border-color: transparent;
+    color: $color-white;
+  }
+}
+
+// Stats Content
+.stats-content {
+  position: relative;
+  min-height: 200px;
+}
+
+.stats-panel {
+  display: none;
+  animation: fadeIn 0.4s ease-out;
+  
+  &.active {
+    display: block;
+  }
+}
+
+// Theme Stats
+.theme-stats {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  
+  &__item {
+    @include card;
+    padding: $spacing-lg;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: $spacing-md;
+    flex-wrap: wrap;
+  }
+  
+  &__name {
+    font-weight: $font-weight-semibold;
+    color: $color-gray-800;
+    flex: 1;
+    min-width: 120px;
+  }
+  
+  &__values {
+    display: flex;
+    gap: $spacing-lg;
+    font-size: $font-size-sm;
+    
+    span {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      
+      strong {
+        font-size: $font-size-lg;
+        color: $color-primary;
+      }
+      
+      small {
+        color: $color-gray-500;
+      }
+    }
+  }
+}
+

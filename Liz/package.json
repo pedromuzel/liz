@@ -1,0 +1,44 @@
+{
+  "name": "portal-da-doutora-love",
+  "version": "1.0.0",
+  "description": "Portal interativo com quiz romântico e flashcards médicos - Um presente especial para Liz",
+  "main": "index.html",
+  "scripts": {
+    "sass": "sass styles/main.scss:styles/main.css --style compressed",
+    "sass:watch": "sass --watch styles/main.scss:styles/main.css",
+    "sass:dev": "sass --watch styles/main.scss:styles/main.css --style expanded",
+    "serve": "npx http-server -p 8000 -o",
+    "start": "npm run sass:watch & npm run serve",
+    "build": "npm run sass",
+    "deploy:netlify": "netlify deploy --prod",
+    "deploy:vercel": "vercel --prod"
+  },
+  "keywords": [
+    "quiz",
+    "flashcards",
+    "medicina",
+    "educação",
+    "presente",
+    "romântico",
+    "pwa",
+    "responsive"
+  ],
+  "author": "P.I.O",
+  "license": "MIT",
+  "devDependencies": {
+    "sass": "^1.69.5"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SEU-USUARIO/portal-doutora-love.git"
+  },
+  "bugs": {
+    "url": "https://github.com/SEU-USUARIO/portal-doutora-love/issues"
+  },
+  "homepage": "https://SEU-USUARIO.github.io/portal-doutora-love/",
+  "engines": {
+    "node": ">=14.0.0",
+    "npm": ">=6.0.0"
+  }
+}
+
